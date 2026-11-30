@@ -12,6 +12,8 @@ const navs = [
   { to: '/applications', label: '应用场景' },
   { to: '/trends', label: '发展趋势' },
   { to: '/frameworks', label: '开源框架' },
+  { to: '/hardware', label: '软硬结合' },
+  { to: '/platforms', label: '平台竞赛' },
   { to: '/career', label: '就业方向' },
   { to: '/graduate', label: '考研方向' }
 ]

@@ -1,6 +1,6 @@
 # AI Compass · 人工智能学习指南
 
-面向大学生的**纯前端** AI 学习指南：把「学什么、怎么练、能做什么、怎么选方向」串成一条清晰的路径。内容覆盖课程体系与知识图谱、常用算法与 Python 实现、真实应用场景、技术趋势、Python 开源框架，以及就业与考研方向。
+面向大学生的**纯前端** AI 学习指南：把「学什么、怎么练、能做什么、怎么选方向」串成一条清晰的路径。内容覆盖课程体系与知识图谱、常用算法与 Python 实现、真实应用场景、技术趋势、Python 开源框架、AI 与硬件结合的学习路线，以及企业学习平台、竞赛通道、就业与考研方向。
 
 项目无后端、无数据库、无运行时网络请求，构建产物**双击 `index.html` 即可离线浏览**。
 
@@ -26,6 +26,8 @@
 | `/applications` | 应用场景 | 从实际业务出发的落地场景：问题、方案、技术栈、效果指标 |
 | `/trends` | 发展趋势 | 宏观判断与技术趋势，附「学生现在可以做什么」的行动建议 |
 | `/frameworks` | 开源框架 | Python 生态主流框架：定位、适用场景、安装与最小示例、代码仓库地址 |
+| `/hardware` | 软硬结合 | 软硬件四层栈、四条结合路径、五阶段学习路线、课程对照、部署闭环、入门硬件清单与项目阶梯 |
+| `/platforms` | 学习平台与竞赛 | 国内外企业学习平台、可换来面试机会的竞赛、顶尖人才计划、竞赛到 offer 的路径 |
 | `/career` | 就业方向 | 招聘需求量大的岗位、能力要求、技能词频、成长时间线 |
 | `/graduate` | 考研方向 | 报考方向、初试/复试科目、院校梯度、备考节奏 |
 
@@ -40,6 +42,8 @@
 | 应用场景 | `src/data/applications.js` | 10 个落地场景 |
 | 发展趋势 | `src/data/trends.js` | 3 个宏观判断、9 个技术趋势 |
 | 开源框架 | `src/data/frameworks.js` | 24 个 Python 框架，10 个分类 |
+| 软硬结合 | `src/data/hardware.js` | 4 层软硬件栈、4 条路径、5 个学习阶段、6 类硬件、4 个阶梯项目 |
+| 平台与竞赛 | `src/data/platforms.js` | 12 个国内平台、6 个国际平台、11 项直通类赛事、6 个通用赛事、6 个人才计划 |
 | 就业方向 | `src/data/career.js` | 9 类岗位、需求指数、技能频率、成长时间线 |
 | 考研方向 | `src/data/graduate.js` | 7 个方向、考试科目、3 档院校、备考时间线 |
 
@@ -72,8 +76,8 @@ artificial-intlligence/
 │  ├─ directives/reveal.js     # 滚动淡入指令
 │  ├─ utils/highlight.js       # Python 语法高亮
 │  ├─ styles/main.css          # 全局样式与设计变量
-│  ├─ data/                    # 7 份内容数据（改内容优先改这里）
-│  └─ views/                   # 8 个页面组件
+│  ├─ data/                    # 9 份内容数据（改内容优先改这里）
+│  └─ views/                   # 10 个页面组件
 ├─ dist/                       # 构建产物：相对路径版，双击可用
 │  ├─ index.html
 │  └─ assets/
@@ -126,8 +130,8 @@ npm run build
 
 | 产物 | 说明 | 体积（约） |
 | --- | --- | --- |
-| `dist/index.html` | 引用同目录 `assets/app.js`、`assets/style.css`，全部为相对路径 | JS 234 KB（gzip 93 KB）、CSS 50 KB（gzip 9.7 KB） |
-| `release/index.html` | 单文件版，JS/CSS 全部内联，适合微信/U 盘单独传一个文件 | 279 KB |
+| `dist/index.html` | 引用同目录 `assets/app.js`、`assets/style.css`，全部为相对路径 | JS 264 KB（gzip 104 KB）、CSS 58 KB（gzip 10.8 KB） |
+| `release/index.html` | 单文件版，JS/CSS 全部内联，适合微信/U 盘单独传一个文件 | 322 KB |
 
 实现要点（`vite.config.local.js` + `scripts/build-local.mjs`）：
 
@@ -185,6 +189,8 @@ server {
 | 应用场景 | `src/data/applications.js` |
 | 技术趋势 | `src/data/trends.js` |
 | 框架列表、安装命令、仓库地址 | `src/data/frameworks.js` |
+| 软硬结合路径、阶段、硬件清单、项目 | `src/data/hardware.js` |
+| 企业平台、竞赛、人才计划 | `src/data/platforms.js` |
 | 岗位、技能、时间线 | `src/data/career.js` |
 | 考研方向、科目、院校 | `src/data/graduate.js` |
 | 主题色、圆角、阴影、字体 | `src/styles/main.css` 顶部 `:root` 变量 |
@@ -208,7 +214,10 @@ server {
 本项目使用 hash 路由，正常不会出现。若出现，说明访问的是去掉 `#` 的路径，按上文的 Nginx 配置补充 `try_files` 即可。
 
 **能否完全离线使用？**
-可以。构建产物不发起任何网络请求，不加载外部字体与 CDN；字体使用系统字体栈。
+可以。页面渲染与页面内导航不发起网络请求，不加载外部字体与 CDN；字体使用系统字体栈。仅「学习平台与竞赛」页中的平台外链需要联网，点击后才会打开外部站点。
+
+**平台与竞赛信息会过期吗？**
+会。竞赛赛程、招聘绿色通道与人才计划每年调整，页面内容整理自公开信息，仅作参考，请以企业官方公告为准。
 
 **为什么 `dist` 里的 JS 是一个大文件？**
 为了保证 `file://` 下可用，构建时关闭了代码分割并把动态路由全部内联（`inlineDynamicImports`）。若只需线上部署，用 `npm run build:web` 即可恢复正常的分包构建。

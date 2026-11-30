@@ -38,6 +38,18 @@ const routes = [
     meta: { title: '开源框架', nav: '开源框架' }
   },
   {
+    path: '/hardware',
+    name: 'hardware',
+    component: () => import('../views/HardwareView.vue'),
+    meta: { title: '软件与硬件结合', nav: '软硬结合' }
+  },
+  {
+    path: '/platforms',
+    name: 'platforms',
+    component: () => import('../views/PlatformsView.vue'),
+    meta: { title: '学习平台与竞赛', nav: '平台竞赛' }
+  },
+  {
     path: '/career',
     name: 'career',
     component: () => import('../views/CareerView.vue'),

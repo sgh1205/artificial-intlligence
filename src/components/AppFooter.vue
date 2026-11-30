@@ -18,11 +18,13 @@
         <router-link to="/algorithms">常用算法与模型</router-link>
         <router-link to="/frameworks">开源框架</router-link>
         <router-link to="/applications">行业应用场景</router-link>
+        <router-link to="/hardware">软件与硬件结合</router-link>
       </div>
 
       <div class="footer-col">
         <h4>规划</h4>
         <router-link to="/trends">技术发展趋势</router-link>
+        <router-link to="/platforms">学习平台与竞赛</router-link>
         <router-link to="/career">就业岗位要求</router-link>
         <router-link to="/graduate">考研方向与科目</router-link>
       </div>

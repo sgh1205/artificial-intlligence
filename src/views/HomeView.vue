@@ -41,15 +41,29 @@ const entries = [
     accent: '#7c3aed'
   },
   {
-    to: '/career',
+    to: '/hardware',
     index: '06',
+    title: '软件与硬件结合',
+    desc: '从算子到芯片，从模型到机器人，软硬协同怎么学。',
+    accent: '#0d9488'
+  },
+  {
+    to: '/platforms',
+    index: '07',
+    title: '学习平台与竞赛',
+    desc: '大厂开放平台与高含金量赛事，竞赛如何通向 offer。',
+    accent: '#ea580c'
+  },
+  {
+    to: '/career',
+    index: '08',
     title: '就业方向',
     desc: '九个热门岗位的需求、技能与面试重点。',
     accent: '#e11d48'
   },
   {
     to: '/graduate',
-    index: '07',
+    index: '09',
     title: '考研方向',
     desc: '方向选择、考试科目与院校梯队的完整参考。',
     accent: '#2563eb'
@@ -124,9 +138,9 @@ const topDemand = demandIndex.slice(0, 5)
       <div class="container">
         <div class="section-head" v-reveal>
           <p class="eyebrow">Start Here</p>
-          <h2 class="section-title">七个板块，覆盖从入门到就业</h2>
+          <h2 class="section-title">九个板块，覆盖从入门到就业</h2>
           <p class="section-desc">
-            不用在收藏夹里堆积资料。按顺序走完这几个板块，你会得到一张完整的 AI 学习地图。
+            不用在收藏夹里堆积资料。按顺序走完这几个板块，你会得到一张完整的 AI 学习地图，以及一张通向岗位与赛道的路线图。
           </p>
         </div>
 
@@ -494,7 +508,7 @@ const topDemand = demandIndex.slice(0, 5)
 /* Entry grid */
 .entry-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 .entry-card {
@@ -515,7 +529,7 @@ const topDemand = demandIndex.slice(0, 5)
   box-shadow: var(--shadow);
 }
 .entry-card.featured {
-  grid-column: span 2;
+  grid-column: auto;
   background: linear-gradient(135deg, #111a35 0%, #1b2450 60%, #241b4d 100%);
   border-color: transparent;
 }
