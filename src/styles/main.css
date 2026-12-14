@@ -242,7 +242,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 14px;
   height: 70px;
 }
 .brand {
@@ -283,14 +283,17 @@ button {
   display: flex;
   align-items: center;
   gap: 4px;
+  flex-shrink: 0;
 }
 .nav-link {
   position: relative;
-  padding: 8px 12px;
+  padding: 8px 10px;
   border-radius: 8px;
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color 0.18s ease, background 0.18s ease;
 }
 .nav-link:hover {
@@ -314,6 +317,58 @@ button {
 .nav-cta {
   margin-left: 10px;
   padding: 9px 18px;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.discipline-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #f2f4fa;
+}
+.discipline-switch button {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.discipline-switch button:hover {
+  color: var(--ink-2);
+}
+.discipline-switch button.active {
+  background: #fff;
+  color: var(--brand);
+  box-shadow: 0 2px 8px rgba(13, 20, 36, 0.1);
+}
+.discipline-switch.block {
+  width: 100%;
+}
+.discipline-switch.block button {
+  flex: 1;
+}
+.switch-mobile {
+  display: none;
+}
+.brand-mark.ic-mark {
+  background: linear-gradient(140deg, #0f766e, #0891b2 55%, #d97706);
+  box-shadow: 0 8px 18px rgba(13, 148, 136, 0.3);
+}
+.ic-theme {
+  --brand: #0d9488;
+  --brand-2: #0f766e;
+  --cyan: #d97706;
 }
 .menu-toggle {
   display: none;
@@ -910,7 +965,7 @@ button {
 }
 
 /* ---------- 响应式 ---------- */
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .main-nav {
     position: fixed;
     top: 70px;
@@ -949,6 +1004,13 @@ button {
   }
   .menu-toggle {
     display: flex;
+  }
+  .switch-desktop {
+    display: none;
+  }
+  .switch-mobile {
+    display: flex;
+    margin-bottom: 8px;
   }
 }
 

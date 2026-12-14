@@ -1,5 +1,17 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 
+const icModules = {
+  curriculum: '课程体系与知识图谱',
+  algorithms: '核心设计方法',
+  applications: '应用场景',
+  trends: '发展趋势',
+  frameworks: 'EDA 与开源工具',
+  hardware: '从 RTL 到芯片',
+  platforms: '学习平台与竞赛',
+  career: '就业方向',
+  graduate: '考研方向'
+}
+
 const routes = [
   {
     path: '/',
@@ -61,6 +73,23 @@ const routes = [
     component: () => import('../views/GraduateView.vue'),
     meta: { title: '考研方向', nav: '考研' }
   },
+
+  /* ---------- 集成电路学科 ---------- */
+  {
+    path: '/ic',
+    name: 'ic-home',
+    component: () => import('../views/ic/IcHomeView.vue'),
+    meta: { title: '首页' }
+  },
+  ...Object.entries(icModules).map(([module, title]) => ({
+    path: `/ic/${module}`,
+    name: `ic-${module}`,
+    component: () => import('../views/ic/IcModuleView.vue'),
+    props: { module },
+    meta: { title }
+  })),
+  { path: '/ic/:pathMatch(.*)*', redirect: '/ic' },
+
   { path: '/:pathMatch(.*)*', redirect: '/' }
 ]
 
@@ -74,9 +103,10 @@ const router = createRouter({
 })
 
 router.afterEach((to) => {
-  document.title = to.meta.title
-    ? `${to.meta.title} · AI Compass`
-    : 'AI Compass · 人工智能学习指南'
+  const isIC = to.path.startsWith('/ic')
+  const suffix = isIC ? 'IC Compass' : 'AI Compass'
+  const fallback = isIC ? 'IC Compass · 集成电路学习指南' : 'AI Compass · 人工智能学习指南'
+  document.title = to.meta.title ? `${to.meta.title} · ${suffix}` : fallback
 })
 
 export default router

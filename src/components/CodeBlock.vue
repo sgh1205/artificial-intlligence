@@ -8,7 +8,18 @@ const props = defineProps({
   title: { type: String, default: '' }
 })
 
-const highlighted = computed(() => highlightPython(props.code.trim()))
+function escapeHtml(text) {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+}
+
+const highlighted = computed(() =>
+  props.lang === 'python'
+    ? highlightPython(props.code.trim())
+    : escapeHtml(props.code.trim())
+)
 const copied = ref(false)
 
 async function copy() {

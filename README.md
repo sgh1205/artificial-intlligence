@@ -1,8 +1,10 @@
-# AI Compass · 人工智能学习指南
+# AI / IC Compass · 人工智能与集成电路学习指南
 
-面向大学生的**纯前端** AI 学习指南：把「学什么、怎么练、能做什么、怎么选方向」串成一条清晰的路径。内容覆盖课程体系与知识图谱、常用算法与 Python 实现、真实应用场景、技术趋势、Python 开源框架、AI 与硬件结合的学习路线，以及企业学习平台、竞赛通道、就业与考研方向。
+面向大学生的**纯前端**学习指南，内置**人工智能**与**集成电路**两个学科：把「学什么、怎么练、能做什么、怎么选方向」串成一条清晰的路径。两个学科拥有结构完全一致的 9 个内容模块（课程体系与知识图谱、核心方法、应用场景、发展趋势、工具生态、软硬结合/设计流程、学习平台与竞赛、就业方向、考研方向），右上角的学科切换按钮可在两者之间自由切换，并停留在当前模块的对应页面。
 
 项目无后端、无数据库、无运行时网络请求，构建产物**双击 `index.html` 即可离线浏览**。
+
+开发与维护细节（架构、数据模型、打包原理、验证基线）见 [docs/项目说明.md](docs/项目说明.md)。
 
 ## 目录
 
@@ -31,7 +33,26 @@
 | `/career` | 就业方向 | 招聘需求量大的岗位、能力要求、技能词频、成长时间线 |
 | `/graduate` | 考研方向 | 报考方向、初试/复试科目、院校梯度、备考节奏 |
 
-全站使用 hash 路由（`#/algorithms` 这类地址），因此无论本地双击还是部署到静态托管，刷新和直达都不会 404。
+### 集成电路（`/ic` 前缀）
+
+集成电路学科与人工智能一一对应，模块 slug 完全相同，因此切换学科时会自动落到相同模块：
+
+| 路由 | 页面 | 主要内容 |
+| --- | --- | --- |
+| `/ic` | 首页 | 学科定位与 9 个学习入口 |
+| `/ic/curriculum` | 课程体系 | 四年四阶段、五层知识结构、三条方向选择 |
+| `/ic/algorithms` | 核心设计方法 | 器件建模、逻辑综合、STA、P&R、CTS、形式验证、DFT、功耗与可靠性 |
+| `/ic/applications` | 应用场景 | 消费电子、汽车、数据中心、通信、工业等落地场景 |
+| `/ic/trends` | 发展趋势 | Chiplet、先进封装、RISC-V、AI 加速器等方向 |
+| `/ic/frameworks` | EDA 与开源工具 | Verilator、Yosys、OpenROAD、OpenLane、ngspice、KLayout、Sky130 PDK 等 |
+| `/ic/hardware` | 从 RTL 到芯片 | 设计流程八环节、岗位路径、学习阶段、最小工具链与项目阶梯 |
+| `/ic/platforms` | 学习平台与竞赛 | 企业与开源学习资源、集创赛等赛事、实习与提前批通道 |
+| `/ic/career` | 就业方向 | 数字前端/后端、模拟、验证、DFT、封装等岗位与技能要求 |
+| `/ic/graduate` | 考研方向 | 微电子/集成电路方向、专业课、院校梯队、备考节奏 |
+
+**学科切换**：页头右上角（移动端在展开的导航面板内）有「人工智能 / 集成电路」胶囊按钮。切换按当前路径换算：`/ic/frameworks` ↔ `/frameworks`、`/ic` ↔ `/`，始终停留在同一模块。
+
+全站使用 hash 路由（`#/ic/algorithms` 这类地址），因此无论本地双击还是部署到静态托管，刷新和直达都不会 404。
 
 ## 内容规模
 
@@ -47,14 +68,29 @@
 | 就业方向 | `src/data/career.js` | 9 类岗位、需求指数、技能频率、成长时间线 |
 | 考研方向 | `src/data/graduate.js` | 7 个方向、考试科目、3 档院校、备考时间线 |
 
+集成电路学科的数据全部集中在 `src/data/ic/`，每个模块一个文件，由 `src/data/ic/index.js` 聚合：
+
+| 模块 | 数据文件 | 内容量 |
+| --- | --- | --- |
+| 课程体系 | `src/data/ic/curriculum.js` | 4 阶段、5 层知识结构、9 门核心课、3 条方向 |
+| 核心设计方法 | `src/data/ic/methods.js` | 9 类设计方法、方法-工具-验收对照表、Verilog 示例 |
+| 应用场景 | `src/data/ic/applications.js` | 10 个行业场景、指标与岗位对照 |
+| 发展趋势 | `src/data/ic/trends.js` | 8 个技术趋势、趋势-岗位对照 |
+| EDA 与开源工具 | `src/data/ic/tools.js` | 12 个开源工具、商业与开源对照、bash 示例 |
+| 设计流程 | `src/data/ic/flow.js` | 8 个设计环节、3 条岗位路径、5 阶段学习、入门硬件清单、4 个项目 |
+| 平台与竞赛 | `src/data/ic/platforms.js` | 12 个学习平台、9 项赛事、实习与提前批通道 |
+| 就业方向 | `src/data/ic/career.js` | 10 类岗位（含参考薪资区间）、9 项技能、4 阶段时间线 |
+| 考研方向 | `src/data/ic/graduate.js` | 6 个方向、方向-专业课对照、院校梯队、备考时间线 |
+
 ## 技术栈
 
 - **Vue 3.5**：全部使用 `<script setup>` 单文件组件，无状态管理库（页面内容为静态数据，不需要 Pinia）
 - **Vue Router 4**：`createWebHashHistory`，路由 `meta.title` 同步页面标题
 - **Vite 6**：开发服务器与构建
-- **原生 CSS**：`src/styles/main.css` 中的 CSS 变量构建设计系统（配色、圆角、阴影、字体栈），无 UI 组件库，响应式适配移动端
+- **原生 CSS**：`src/styles/main.css` 中的 CSS 变量构建设计系统（配色、圆角、阴影、字体栈），无 UI 组件库，响应式适配移动端；集成电路主题通过 `.ic-theme` 覆盖品牌色（青绿 / 琥珀）
+- **双学科路由**：学科由路由前缀推导（`/ic` 即集成电路），无需 Pinia / localStorage，刷新与直达都能正确还原
 - **自研轻量能力**：
-  - `src/utils/highlight.js`：Python 语法高亮（正则分词，约 100 行，不引入 highlight.js / Prism）
+  - `src/utils/highlight.js`：Python 语法高亮（正则分词，约 100 行，不引入 highlight.js / Prism）；`CodeBlock` 对 Verilog / bash 等语言按纯文本转义输出
   - `src/directives/reveal.js`：`v-reveal` 指令，基于 `IntersectionObserver` 的滚动淡入，自动尊重 `prefers-reduced-motion`
 - **零外部资源**：不加载 CDN、外部字体或远程图片，所有内容内置于 JS 数据文件
 
@@ -71,13 +107,15 @@ artificial-intlligence/
 ├─ src/
 │  ├─ main.js                  # 应用入口，注册路由与 v-reveal
 │  ├─ App.vue                  # 布局骨架（页头 / 路由出口 / 页脚）
-│  ├─ router/index.js          # 路由表、标题、滚动行为
-│  ├─ components/              # AppHeader、AppFooter、PageHero、SectionHeader、CodeBlock
+│  ├─ router/index.js          # 路由表（AI + IC 双学科）、标题、滚动行为
+│  ├─ components/              # AppHeader、AppFooter、DisciplineSwitch、PageHero、SectionHeader、CodeBlock
 │  ├─ directives/reveal.js     # 滚动淡入指令
 │  ├─ utils/highlight.js       # Python 语法高亮
 │  ├─ styles/main.css          # 全局样式与设计变量
-│  ├─ data/                    # 9 份内容数据（改内容优先改这里）
-│  └─ views/                   # 10 个页面组件
+│  ├─ data/                    # 人工智能：9 份内容数据（改内容优先改这里）
+│  │  └─ ic/                   # 集成电路：9 份内容数据 + index.js 聚合
+│  └─ views/                   # 人工智能页面组件
+│     └─ ic/                   # 集成电路页面（首页 + 通用模块渲染器）
 ├─ dist/                       # 构建产物：相对路径版，双击可用
 │  ├─ index.html
 │  └─ assets/
@@ -130,8 +168,8 @@ npm run build
 
 | 产物 | 说明 | 体积（约） |
 | --- | --- | --- |
-| `dist/index.html` | 引用同目录 `assets/app.js`、`assets/style.css`，全部为相对路径 | JS 264 KB（gzip 104 KB）、CSS 58 KB（gzip 10.8 KB） |
-| `release/index.html` | 单文件版，JS/CSS 全部内联，适合微信/U 盘单独传一个文件 | 322 KB |
+| `dist/index.html` | 引用同目录 `assets/app.js`、`assets/style.css`，全部为相对路径 | JS 319 KB（gzip 约 128 KB）、CSS 68 KB（gzip 约 12.6 KB） |
+| `release/index.html` | 单文件版，JS/CSS 全部内联，适合微信/U 盘单独传一个文件 | 388 KB |
 
 实现要点（`vite.config.local.js` + `scripts/build-local.mjs`）：
 
@@ -193,8 +231,10 @@ server {
 | 企业平台、竞赛、人才计划 | `src/data/platforms.js` |
 | 岗位、技能、时间线 | `src/data/career.js` |
 | 考研方向、科目、院校 | `src/data/graduate.js` |
-| 主题色、圆角、阴影、字体 | `src/styles/main.css` 顶部 `:root` 变量 |
-| 全站导航 | `src/components/AppHeader.vue` 的 `navs` |
+| 集成电路各模块内容 | `src/data/ic/*.js`（每个模块一个文件） |
+| 集成电路首页入口卡片 | `src/data/ic/index.js` 的 `icEntries` |
+| 主题色、圆角、阴影、字体 | `src/styles/main.css` 顶部 `:root` 变量（IC 主题见 `.ic-theme`） |
+| 全站导航 | `src/components/AppHeader.vue` 的 `aiNavs` / `icNavs` |
 
 新增一个页面的步骤：
 
@@ -204,6 +244,14 @@ server {
 4. 如需新数据，在 `src/data/` 新建数据文件并在页面中引入。
 
 内容改动完成后重新执行 `npm run build` 更新 `dist/` 与 `release/`。
+
+新增一个集成电路模块的步骤：
+
+1. 在 `src/data/ic/` 新建数据文件，按现有 section 结构（`cards` / `table` / `steps` / `flow` / `list` / `code` / `note`）编写；
+2. 在 `src/data/ic/index.js` 的 `icModules` 中登记（key 即 URL slug，需与 AI 对应模块 slug 一致，才能正确切换）；
+3. 在 `src/components/AppHeader.vue` 的 `icNavs` 中加导航项。
+
+页面渲染由通用的 `src/views/ic/IcModuleView.vue` 负责，通常无需新建视图。
 
 ## 常见问题
 
@@ -218,6 +266,9 @@ server {
 
 **平台与竞赛信息会过期吗？**
 会。竞赛赛程、招聘绿色通道与人才计划每年调整，页面内容整理自公开信息，仅作参考，请以企业官方公告为准。
+
+**学科切换按钮在哪？切换后会回到首页吗？**
+在页头右上角（窄屏时位于展开后的导航面板顶部）。切换会保留当前模块：例如在「集成电路 → EDA 工具」（`#/ic/frameworks`）点「人工智能」，会跳到 `#/frameworks`；两个首页之间互切为 `#/ic` ↔ `#/`。
 
 **为什么 `dist` 里的 JS 是一个大文件？**
 为了保证 `file://` 下可用，构建时关闭了代码分割并把动态路由全部内联（`inlineDynamicImports`）。若只需线上部署，用 `npm run build:web` 即可恢复正常的分包构建。
